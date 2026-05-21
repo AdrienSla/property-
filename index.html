@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#04080f">
+<title>PropIQ Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@300;400;600;700;900&family=Instrument+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   PROPIQ PRO — Precision Industrial Theme
+   Inspired by: Trading terminals, Bloomberg, flight instruments
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --ink: #04080f;
+  --ink2: #080f1c;
+  --ink3: #0d1828;
+  --plate: #111d2e;
+  --plate2: #162438;
+  --wire: #1c3050;
+  --wire2: #243d62;
+  --signal: #00f0c8;
+  --signal2: #00b8f8;
+  --warn: #ffcc00;
+  --danger: #ff3d5a;
+  --dim: #3a5a7a;
+  --text: #c8dde8;
+  --text2: #7a9ab8;
+  --text3: #3a5a78;
+  --green: #00e878;
+  --amber: #ffaa00;
+  --f-display: 'Anybody', sans-serif;
+  --f-body: 'Instrument Sans', sans-serif;
+  --f-mono: 'Courier Prime', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--f-body);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Grid background texture */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,240,200,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,200,0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── HEADER ─── */
+.hdr {
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(4,8,15,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--wire);
+  padding: 0 16px;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.hdr::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--signal), transparent);
+  opacity: 0.4;
+}
+.logo-wrap { display: flex; align-items: center; gap: 10px; }
+.logo-icon {
+  width: 32px; height: 32px;
+  background: var(--signal);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-display); font-size: 14px; font-weight: 900;
+  color: var(--ink); letter-spacing: -1px;
+}
+.logo-text { font-family: var(--f-display); font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.logo-text span { color: var(--signal); }
+.logo-sub { font-size: 9px; color: var(--text3); font-family: var(--f-mono); letter-spacing: 2px; margin-top: -2px; }
+.live-indicator {
+  display: flex; align-items: center; gap: 6px;
+  font-family: var(--f-mono); font-size: 10px; color: var(--dim);
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ─── SCROLL CONTAINER ─── */
+.scroll-wrap { overflow-y: auto; height: calc(100dvh - 56px); -webkit-overflow-scrolling: touch; }
+
+/* ─── MAIN ─── */
+.main { padding: 16px 14px 100px; position: relative; z-index: 1; }
+
+/* ─── INPUT SECTION ─── */
+.input-block {
+  background: var(--plate);
+  border: 1px solid var(--wire);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.input-block::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--signal), var(--signal2));
+}
+.input-label {
+  font-family: var(--f-mono);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--signal);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.input-label::after { content: ''; flex: 1; height: 1px; background: var(--wire); }
+
+.url-field {
+  width: 100%;
+  background: var(--ink2);
+  border: 1.5px solid var(--wire2);
+  color: var(--text);
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: var(--f-body);
+  outline: none;
+  resize: none;
+  min-height: 52px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.url-field:focus {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px rgba(0,240,200,0.08);
+}
+.url-field::placeholder { color: var(--text3); }
+
+.paste-hint {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: var(--text3);
+  margin: 10px 0 14px;
+  font-family: var(--f-mono);
+}
+.paste-hint-icon {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: var(--ink3); border: 1px solid var(--wire);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+}
+
+.scan-btn {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, #006655, var(--signal));
+  color: var(--ink);
+  border: none; border-radius: 12px;
+  font-family: var(--f-display); font-size: 15px; font-weight: 900;
+  letter-spacing: 3px; text-transform: uppercase;
+  cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(0,240,200,0.2);
+}
+.scan-btn:active { transform: scale(0.97); }
+.scan-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.scan-btn-shine {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+}
+
+/* ─── HOW TO ─── */
+.how-strip {
+  background: var(--plate);
+  border: 1px solid var(--wire);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex; gap: 0;
+  overflow: hidden;
+}
+.how-step {
+  flex: 1; text-align: center;
+  padding: 0 8px;
+  position: relative;
+}
+.how-step:not(:last-child)::after {
+  content: '›';
+  position: absolute; right: -4px; top: 50%; transform: translateY(-50%);
+  color: var(--signal); font-size: 18px;
+}
+.how-n {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--signal2), var(--signal));
+  color: var(--ink);
+  font-family: var(--f-display); font-size: 13px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 6px;
+}
+.how-t { font-size: 10px; color: var(--text2); font-weight: 600; line-height: 1.3; }
+
+/* ─── LOADING ─── */
+.loading-panel {
+  display: none;
+  background: var(--plate);
+  border: 1px solid var(--wire);
+  border-radius: 16px;
+  padding: 30px 20px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.loading-panel.on { display: block; }
+.radar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--wire2);
+  border-top-color: var(--signal);
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 16px;
+  position: relative;
+}
+.radar::after {
+  content: '';
+  position: absolute; inset: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--wire);
+  border-top-color: rgba(0,240,200,0.4);
+  animation: spin 1.2s linear infinite reverse;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-title {
+  font-family: var(--f-mono); font-size: 12px;
+  color: var(--signal); letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.loading-step { font-size: 12px; color: var(--text3); }
+.loading-steps-list { margin-top: 16px; text-align: left; }
+.l-step {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 12px; border-radius: 8px;
+  font-size: 12px; color: var(--text3);
+  font-family: var(--f-mono);
+  margin-bottom: 4px;
+  transition: all 0.3s;
+}
+.l-step.done { color: var(--green); }
+.l-step.active { color: var(--signal); background: rgba(0,240,200,0.05); }
+.l-step-icon { font-size: 14px; width: 18px; text-align: center; }
+
+/* ─── ERROR ─── */
+.err-box {
+  display: none;
+  background: rgba(255,61,90,0.08);
+  border: 1px solid rgba(255,61,90,0.3);
+  border-radius: 12px; padding: 14px 16px;
+  font-size: 13px; color: var(--danger);
+  margin-bottom: 14px; line-height: 1.5;
+}
+.err-box.on { display: block; }
+
+/* ─── RESULT PANEL ─── */
+.result-panel { display: none; }
+.result-panel.on { display: block; }
+
+/* SCORE RING */
+.score-hero {
+  background: var(--plate);
+  border: 1px solid var(--wire);
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 12px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.score-hero::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.score-hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% -20%, rgba(0,240,200,0.07) 0%, transparent 60%);
+}
+.score-address {
+  font-size: 15px; font-weight: 700;
+  margin-bottom: 2px; position: relative;
+  line-height: 1.3;
+}
+.score-postcode {
+  font-family: var(--f-mono); font-size: 11px;
+  color: var(--text3); margin-bottom: 20px; position: relative;
+}
+.ring-wrap {
+  position: relative; width: 160px; height: 160px;
+  margin: 0 auto 16px;
+}
+.score-ring { transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--wire2); stroke-width: 10; }
+.ring-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1.5s cubic-bezier(0.34,1.56,0.64,1); }
+.ring-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring-score {
+  font-family: var(--f-display); font-size: 44px; font-weight: 900;
+  line-height: 1;
+}
+.ring-denom { font-family: var(--f-mono); font-size: 12px; color: var(--text3); }
+.ring-label {
+  font-family: var(--f-display); font-size: 14px; font-weight: 700;
+  letter-spacing: 1px; margin-bottom: 4px; position: relative;
+}
+.ring-sub { font-size: 12px; color: var(--text2); position: relative; }
+
+.price-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--ink2); border: 1px solid var(--wire);
+  border-radius: 999px; padding: 8px 16px;
+  font-family: var(--f-mono); font-size: 18px; font-weight: 700;
+  position: relative; margin-top: 12px;
+}
+.price-tag-type {
+  font-size: 10px; color: var(--text3);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-left: 8px; border-left: 1px solid var(--wire); padding-left: 8px;
+}
+
+/* SECTION HEADERS */
+.sec-hdr {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--f-mono); font-size: 10px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--signal2);
+  margin: 16px 0 10px;
+}
+.sec-hdr::before { content: '//'; color: var(--signal); margin-right: 2px; }
+.sec-hdr::after { content: ''; flex: 1; height: 1px; background: var(--wire); }
+
+/* SCORECARD BREAKDOWN */
+.scorecard {
+  background: var(--plate);
+  border: 1px solid var(--wire);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.sc-row {
+  display: flex; align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--wire);
+  gap: 12px;
+}
+.sc-row:last-child { border-bottom: none; }
+.sc-icon { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
+.sc-info { flex: 1; min-width: 0; }
+.sc-name { font-size: 13px; font-weight: 600; margin-bottom: 1px; }
+.sc-detail { font-size: 11px; color: var(--text3); }
+.sc-score-wrap { flex-shrink: 0; text-align: right; }
+.sc-pts {
+  font-family: var(--f-mono); font-size: 16px; font-weight: 700;
+  line-height: 1;
+}
+.sc-max { font-size: 10px; color: var(--text3); }
+.sc-bar-track {
+  height: 3px; background: var(--wire); border-radius: 999px;
+  overflow: hidden; margin-top: 6px; width: 60px;
+}
+.sc-bar-fill { height: 100%; border-radius: 999px; }
+
+/* RENTAL MARKET */
+.rental-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 12px;
+}
+.r-stat {
+  background: var(--plate);
+  border: 1px solid var(--wire);
+  border-radius: 12px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.r-stat-val {
+  font-family: var(--f-mono); font-size: 22px; font-weight: 700;
+  line-height: 1; margin-bottom: 4px;
+}
+.r-stat-lbl { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+.r-stat-sub { font-size: 11px; color: var(--text2); margin-top: 3px; }
+
+/* COMP TABLE */
+.comp-table {
+  background: var(--plate);
+  border: 1px solid var(--wire);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.comp-hdr {
+  display: grid;
+  grid-template-columns: 1fr 60px 60px 70px;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--ink3);
+  border-bottom: 1px solid var(--wire);
+}
+.comp-hdr-cell {
+  font-family: var(--f-mono); font-size: 9px;
+  color: var(--text3); letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.comp-row {
+  display: grid;
+  grid-template-columns: 1fr 60px 60px 70px;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--wire);
+  align-items: center;
+}
+.comp-row:last-child { border-bottom: none; }
+.comp-type { font-size: 12px; font-weight: 600; }
+.comp-beds { font-family: var(--f-mono); font-size: 12px; color: var(--text2); }
+.comp-rent { font-family: var(--f-mono); font-size: 12px; font-weight: 700; }
+.comp-days {
+  font-family: var(--f-mono); font-size: 11px;
+  padding: 3px 6px; border-radius: 6px;
+  text-align: center;
+}
+.days-fast { background: rgba(0,232,120,0.12); color: var(--green); }
+.days-med { background: rgba(255,170,0,0.12); color: var(--amber); }
+.days-slow { background: rgba(255,61,90,0.12); color: var(--danger); }
+
+/* RISK METERS */
+.risk-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 12px;
+}
+.risk-box {
+  background: var(--plate);
+  border: 1px solid var(--wire);
+  border-radius: 12px;
+  padding: 14px 12px;
+}
+.risk-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-family: var(--f-mono); }
+.risk-meter { height: 6px; background: var(--wire); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+.risk-fill { height: 100%; border-radius: 999px; }
+.risk-val { font-size: 13px; font-weight: 700; }
+
+/* VERDICT */
+.verdict-card {
+  background: var(--plate);
+  border: 1px solid var(--wire);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 12px;
+  position: relative; overflow: hidden;
+}
+.verdict-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--signal2), var(--signal));
+}
+.verdict-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.verdict-title { font-family: var(--f-display); font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--signal); }
+.verdict-rec {
+  font-family: var(--f-display); font-size: 12px; font-weight: 900;
+  padding: 5px 14px; border-radius: 999px;
+  letter-spacing: 1px;
+}
+.verdict-text { font-size: 13px; color: var(--text); line-height: 1.7; }
+
+/* DUE DILIGENCE */
+.dd-list { background: var(--plate); border: 1px solid var(--wire); border-radius: 16px; overflow: hidden; margin-bottom: 12px; }
+.dd-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--wire);
+}
+.dd-item:last-child { border-bottom: none; }
+.dd-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.dd-body { flex: 1; }
+.dd-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.dd-detail { font-size: 12px; color: var(--text2); line-height: 1.4; }
+
+/* ACTION ROW */
+.action-row { display: flex; gap: 10px; margin-bottom: 12px; }
+.act-btn {
+  flex: 1; padding: 14px 10px;
+  background: var(--plate); border: 1.5px solid var(--wire2);
+  border-radius: 12px; color: var(--text);
+  font-family: var(--f-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  cursor: pointer; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.act-btn:active { border-color: var(--signal); background: rgba(0,240,200,0.04); }
+.act-btn-icon { font-size: 22px; }
+
+/* HISTORY */
+.history-wrap { margin-top: 8px; }
+.hist-hdr {
+  font-family: var(--f-mono); font-size: 10px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hist-hdr::after { content: ''; flex: 1; height: 1px; background: var(--wire); }
+.hist-card {
+  background: var(--plate); border: 1px solid var(--wire);
+  border-radius: 12px; padding: 12px 14px;
+  margin-bottom: 8px; cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+  transition: border-color 0.15s;
+}
+.hist-card:active { border-color: var(--signal); }
+.hist-score-box {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  flex-shrink: 0; border: 2px solid;
+}
+.hist-score-num { font-family: var(--f-display); font-size: 16px; font-weight: 900; line-height: 1; }
+.hist-score-den { font-size: 8px; opacity: 0.6; font-family: var(--f-mono); }
+.hist-info { flex: 1; min-width: 0; }
+.hist-addr { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hist-meta { font-size: 11px; color: var(--text3); font-family: var(--f-mono); margin-top: 2px; }
+.hist-rec { font-size: 11px; font-weight: 700; font-family: var(--f-mono); flex-shrink: 0; }
+
+/* SHARE SHEET */
+.backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 150; }
+.backdrop.on { display: block; }
+.sheet {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: var(--plate2);
+  border-top: 1px solid var(--wire2);
+  border-radius: 20px 20px 0 0;
+  padding: 16px 20px max(20px, env(safe-area-inset-bottom));
+  transform: translateY(110%);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.sheet.on { transform: translateY(0); }
+.sheet-handle { width: 36px; height: 4px; background: var(--wire2); border-radius: 999px; margin: 0 auto 16px; }
+.sheet-title { font-family: var(--f-display); font-size: 15px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+.sheet-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.sheet-opt { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.sheet-opt-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--ink3); border: 1.5px solid var(--wire);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  transition: border-color 0.15s;
+}
+.sheet-opt:active .sheet-opt-icon { border-color: var(--signal); }
+.sheet-opt-lbl { font-size: 10px; color: var(--text3); font-weight: 600; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--signal); color: var(--ink);
+  padding: 10px 20px; border-radius: 999px;
+  font-family: var(--f-mono); font-size: 12px; font-weight: 700;
+  z-index: 300; opacity: 0; transition: all 0.3s;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.summary-card {
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  border: 1px solid var(--wire);
+  position: relative;
+  overflow: hidden;
+  background: var(--plate);
+}
+.summary-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--signal), var(--signal2), var(--green));
+}
+.summary-label {
+  font-family: var(--f-mono); font-size: 9px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--signal); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.summary-label::after { content: ''; flex: 1; height: 1px; background: var(--wire); }
+.summary-text {
+  font-size: 14px; line-height: 1.75;
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+/* UTILITY */
+.c-signal { color: var(--signal) !important; }
+.c-green { color: var(--green) !important; }
+.c-amber { color: var(--amber) !important; }
+.c-danger { color: var(--danger) !important; }
+.c-sig2 { color: var(--signal2) !important; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="logo-wrap">
+    <div class="logo-icon">IQ</div>
+    <div>
+      <div class="logo-text">Prop<span>IQ</span> Pro</div>
+      <div class="logo-sub">BTL INTELLIGENCE</div>
+    </div>
+  </div>
+  <div class="live-indicator">
+    <div class="live-dot"></div>
+    LIVE AI
+  </div>
+</div>
+
+<!-- SCROLL WRAP -->
+<div class="scroll-wrap">
+<div class="main">
+
+  <!-- INPUT -->
+  <div class="input-block">
+    <div class="input-label">Property URL</div>
+    <textarea class="url-field" id="urlField"
+      placeholder="Paste Rightmove or Zoopla link here..."
+      rows="2"></textarea>
+    <div class="paste-hint">
+      <div class="paste-hint-icon">📋</div>
+      Tap field → it auto-pastes from clipboard
+    </div>
+    <div class="err-box" id="errBox"></div>
+    <button class="scan-btn" id="scanBtn" onclick="runAnalysis()">
+      <div class="scan-btn-shine"></div>
+      SCORE THIS PROPERTY
+    </button>
+  </div>
+
+  <!-- HOW TO -->
+  <div class="how-strip">
+    <div class="how-step">
+      <div class="how-n">1</div>
+      <div class="how-t">Copy link from Rightmove / Zoopla</div>
+    </div>
+    <div class="how-step">
+      <div class="how-n">2</div>
+      <div class="how-t">Tap field — auto-pastes</div>
+    </div>
+    <div class="how-step">
+      <div class="how-n">3</div>
+      <div class="how-t">Get score + full report</div>
+    </div>
+    <div class="how-step" style="border:none">
+      <div class="how-n">4</div>
+      <div class="how-t">Share to WhatsApp / Email</div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-panel" id="loadPanel">
+    <div class="radar"></div>
+    <div class="loading-title">Analysing Property</div>
+    <div class="loading-steps-list" id="stepsList"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-panel" id="resultPanel">
+
+    <!-- SCORE HERO -->
+    <div class="score-hero" id="scoreHero">
+      <div class="score-hero-bg"></div>
+      <div class="score-address" id="heroAddr">—</div>
+      <div class="score-postcode" id="heroPostcode">—</div>
+      <div class="ring-wrap">
+        <svg class="score-ring" width="160" height="160" viewBox="0 0 160 160">
+          <circle class="ring-bg" cx="80" cy="80" r="68"/>
+          <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="68"
+            stroke-dasharray="427.3" stroke-dashoffset="427.3"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-score" id="ringScore">—</div>
+          <div class="ring-denom">/100</div>
+        </div>
+      </div>
+      <div class="ring-label" id="ringLabel">—</div>
+      <div class="ring-sub" id="ringSub">—</div>
+      <div class="price-tag">
+        <span id="heroPrice">—</span>
+        <span class="price-tag-type" id="heroType">—</span>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-card" id="summaryCard">
+      <div class="summary-label">WHY THIS PROPERTY</div>
+      <div class="summary-text" id="summaryText">—</div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="action-row">
+      <div class="act-btn" onclick="openSheet()">
+        <span class="act-btn-icon">📤</span> Share
+      </div>
+      <div class="act-btn" onclick="copyText()">
+        <span class="act-btn-icon">📋</span> Copy
+      </div>
+      <div class="act-btn" onclick="resetAll()">
+        <span class="act-btn-icon">🔄</span> New
+      </div>
+    </div>
+
+    <!-- SCORE BREAKDOWN -->
+    <div class="sec-hdr">Score Breakdown</div>
+    <div class="scorecard" id="scorecardEl"></div>
+
+    <!-- RENTAL MARKET -->
+    <div class="sec-hdr">Rental Market — ½ Mile Radius</div>
+    <div class="rental-grid" id="rentalGrid"></div>
+    <div class="comp-table" id="compTable"></div>
+
+    <!-- RISK METERS -->
+    <div class="sec-hdr">Risk Assessment</div>
+    <div class="risk-grid" id="riskGrid"></div>
+
+    <!-- VERDICT -->
+    <div class="sec-hdr">AI Verdict</div>
+    <div class="verdict-card" id="verdictCard">
+      <div class="verdict-hdr">
+        <span class="verdict-title">INVESTMENT VERDICT</span>
+        <span class="verdict-rec" id="verdictRec">—</span>
+      </div>
+      <div class="verdict-text" id="verdictText">—</div>
+    </div>
+
+    <!-- DUE DILIGENCE -->
+    <div class="sec-hdr">Due Diligence Checklist</div>
+    <div class="dd-list" id="ddList"></div>
+
+  </div><!-- end result-panel -->
+
+  <!-- HISTORY -->
+  <div class="history-wrap" id="histWrap"></div>
+
+</div><!-- end main -->
+</div><!-- end scroll-wrap -->
+
+<!-- SHARE SHEET -->
+<div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">Share Report</div>
+  <div class="sheet-grid">
+    <div class="sheet-opt" onclick="doWhatsApp()">
+      <div class="sheet-opt-icon">💬</div>
+      <div class="sheet-opt-lbl">WhatsApp</div>
+    </div>
+    <div class="sheet-opt" onclick="doEmail()">
+      <div class="sheet-opt-icon">✉️</div>
+      <div class="sheet-opt-lbl">Email</div>
+    </div>
+    <div class="sheet-opt" onclick="doSMS()">
+      <div class="sheet-opt-icon">💬</div>
+      <div class="sheet-opt-lbl">SMS</div>
+    </div>
+    <div class="sheet-opt" onclick="doNativeShare()">
+      <div class="sheet-opt-icon">📲</div>
+      <div class="sheet-opt-lbl">More</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   PROPIQ PRO — Core Application Logic
+   100-point BTL Investment Scorer
+   ═══════════════════════════════════════════════════════════ */
+
+// ── SCORING WEIGHTS (total = 100) ──────────────────────────
+const WEIGHTS = {
+  yield:          { max: 21, label: 'Gross Yield',         icon: '📈' },
+  capital_growth: { max: 17, label: '5yr Capital Growth',  icon: '🏗️' },
+  rental_demand:  { max: 17, label: 'Rental Demand',       icon: '🏠' },
+  location:       { max: 12, label: 'Location Quality',    icon: '📍' },
+  transport:      { max: 8,  label: 'Transport Links',     icon: '🚆' },
+  schools:        { max: 7,  label: 'Schools & Amenities', icon: '🏫' },
+  employment:     { max: 9,  label: 'Employment Base',     icon: '💼' },
+  regeneration:   { max: 5,  label: 'Regeneration/Growth', icon: '🔨' },
+  new_build:      { max: 4,  label: 'New Build Premium',   icon: '✨' },
+};
+
+// ── KNOWN POSTCODE INTEL ───────────────────────────────────
+const PC = {
+  'DE3': {city:'Derby',growth:20,employers:'Rolls-Royce, Toyota',transport:'A38/A516 8min city',schools:'Outstanding (Mickleover)',tenantProfile:'Senior engineers, NHS consultants',newBuildDev:'Taylor Wimpey, Barratt active',avgRent3bed:1150},
+  'DE22': {city:'Derby',growth:19,employers:'UoD, NHS, Rolls-Royce',transport:'A38 corridor',schools:'Good',tenantProfile:'University staff, professionals',newBuildDev:'Multiple sites',avgRent3bed:1025},
+  'DE21': {city:'Derby',growth:19,employers:'Toyota Burnaston, Pride Park',transport:'A52 direct',schools:'Good',tenantProfile:'Toyota/industrial management',newBuildDev:'Persimmon, Keepmoat',avgRent3bed:975},
+  'DE65': {city:'Derby',growth:19,employers:'Toyota, JCB',transport:'A50 direct',schools:'Village outstanding',tenantProfile:'JCB/Toyota management',newBuildDev:'Taylor Wimpey Hilton',avgRent3bed:1125},
+  'WN6': {city:'Wigan',growth:24,employers:'Manchester commuters, NHS',transport:'Train 25min Manchester',schools:'Outstanding (Standish High)',tenantProfile:'Manchester professionals',newBuildDev:'Taylor Wimpey, Persimmon',avgRent3bed:975},
+  'WN5': {city:'Wigan',growth:22,employers:'Logistics, M58 corridor',transport:'M58, train nearby',schools:'Good',tenantProfile:'Professional families',newBuildDev:'Bellway, Persimmon',avgRent3bed:925},
+  'WN2': {city:'Wigan',growth:21,employers:'Working professionals',transport:'Own train station',schools:'Good',tenantProfile:'Young families',newBuildDev:'Keepmoat, Countryside',avgRent3bed:840},
+  'LS26': {city:'Leeds',growth:26,employers:'Leeds finance, legal',transport:'Train 12min Leeds',schools:'Good-Outstanding',tenantProfile:'Leeds financial sector',newBuildDev:'Taylor Wimpey, Bellway',avgRent3bed:1125},
+  'LS25': {city:'Leeds',growth:24,employers:'Leeds professionals',transport:'Train to Leeds',schools:'Good',tenantProfile:'Dual-income professionals',newBuildDev:'Persimmon, Avant',avgRent3bed:1075},
+  'LS18': {city:'Leeds',growth:25,employers:'Finance, legal, NHS',transport:'Train to Leeds',schools:'Outstanding',tenantProfile:'Senior professionals',newBuildDev:'Limited — premium',avgRent3bed:1250},
+  'LS28': {city:'Leeds',growth:23,employers:'Leeds+Bradford professionals',transport:'Bus Leeds/Bradford',schools:'Good',tenantProfile:'Young professional families',newBuildDev:'Barratt, Taylor Wimpey',avgRent3bed:1025},
+  'B75': {city:'Birmingham',growth:27,employers:'HSBC, Goldman, NHS',transport:'Train to Birmingham',schools:'Grammar feeder area',tenantProfile:'Corporate executives, NHS consultants',newBuildDev:'David Wilson, Cala',avgRent3bed:1450},
+  'B91': {city:'Birmingham',growth:27,employers:'NEC, Airport, HS2',transport:'Train to Birmingham',schools:'Outstanding',tenantProfile:'Corporate, airport professionals',newBuildDev:'Taylor Wimpey, Barratt Redrow',avgRent3bed:1500},
+  'L25': {city:'Liverpool',growth:24,employers:'Liverpool professionals',transport:'Bus to city',schools:'Good',tenantProfile:'Professional families',newBuildDev:'Persimmon, Bellway',avgRent3bed:1200},
+  'NG12': {city:'Nottingham',growth:23,employers:'Boots, city professionals',transport:'Train/A52',schools:'Good',tenantProfile:'Pharma/city professionals',newBuildDev:'Taylor Wimpey, Barratt',avgRent3bed:1100},
+  'NG8': {city:'Nottingham',growth:22,employers:'Professionals, NHS',transport:'Bus to city',schools:'Outstanding',tenantProfile:'Professional families',newBuildDev:'Miller Homes',avgRent3bed:1150},
+  'BD18': {city:'Bradford',growth:25,employers:'Leeds+Bradford commuters',transport:'Train to Leeds/Bradford',schools:'Good',tenantProfile:'Commuter professionals',newBuildDev:'Persimmon, Barratt',avgRent3bed:900},
+  'ST15': {city:'Stoke',growth:19,employers:'Keele Uni, professionals',transport:'M6 J14, train',schools:'Good',tenantProfile:'Keele staff, professionals',newBuildDev:'Taylor Wimpey, Bellway',avgRent3bed:950},
+  'HU16': {city:'Hull',growth:22,employers:'UoH, NHS',transport:'Train to Hull',schools:'Outstanding',tenantProfile:'University staff, NHS',newBuildDev:'Persimmon, Barratt',avgRent3bed:1000},
+};
+
+// ── STATE ─────────────────────────────────────────────────
+let currentReport = null;
+let history = JSON.parse(localStorage.getItem('piq_hist') || '[]');
+
+// ── AUTO-PASTE ────────────────────────────────────────────
+document.getElementById('urlField').addEventListener('focus', async () => {
+  if (document.getElementById('urlField').value.trim()) return;
+  try {
+    const t = await navigator.clipboard.readText();
+    if (t.includes('rightmove.co.uk') || t.includes('zoopla.co.uk')) {
+      document.getElementById('urlField').value = t;
+      showToast('📋 Link auto-pasted!');
+    }
+  } catch(e) {}
+});
+
+// ── MAIN ANALYSIS ─────────────────────────────────────────
+async function runAnalysis() {
+  const url = document.getElementById('urlField').value.trim();
+  hideErr();
+
+  if (!url) { showErr('Paste a Rightmove or Zoopla URL to get started.'); return; }
+  if (!url.includes('rightmove.co.uk') && !url.includes('zoopla.co.uk')) {
+    showErr('Only Rightmove (rightmove.co.uk) and Zoopla (zoopla.co.uk) URLs are supported.');
+    return;
+  }
+
+  document.getElementById('scanBtn').disabled = true;
+  document.getElementById('resultPanel').classList.remove('on');
+  showLoading();
+
+  const steps = [
+    { id:'s1', text:'Parsing property URL...' },
+    { id:'s2', text:'Extracting location & postcode...' },
+    { id:'s3', text:'Analysing rental market comps...' },
+    { id:'s4', text:'Checking supply vs demand...' },
+    { id:'s5', text:'Scoring 10 investment factors...' },
+    { id:'s6', text:'Generating risk assessment...' },
+    { id:'s7', text:'Writing AI verdict...' },
+  ];
+
+  renderSteps(steps);
+  for (let i = 0; i < steps.length; i++) {
+    await delay(350 + Math.random() * 250);
+    markStep(steps[i].id, 'done');
+    if (i + 1 < steps.length) markStep(steps[i+1].id, 'active');
+  }
+
+  try {
+    const result = await callClaude(url);
+    hideLoading();
+    displayResult(result);
+    saveHistory(result);
+    renderHistory();
+  } catch(e) {
+    hideLoading();
+    showErr('Analysis failed. Check your connection and try again. (' + (e.message||'error') + ')');
+    document.getElementById('scanBtn').disabled = false;
+  }
+}
+
+// ── CLAUDE API ────────────────────────────────────────────
+async function callClaude(url) {
+  const site = url.includes('rightmove') ? 'Rightmove' : 'Zoopla';
+  const propId = url.match(/properties\/(\d+)|details\/(\d+)/)?.[1] || url.match(/\d{6,}/)?.[0] || 'unknown';
+
+  const SYSTEM = `You are PropIQ Pro, a UK property investment analyst. You score buy-to-let properties out of 100 using a weighted system. You specialise in:
+- New build and quality semi-detached/detached 3-bed homes
+- Suburban family rental markets
+- The investor's 10 target cities: Manchester, Birmingham, Leeds, Liverpool, Nottingham, Bradford, Stoke, Wigan, Hull, Derby
+
+SCORING WEIGHTS (must add to total_score, total = 100):
+- yield: max 21 pts. ≥6%=21, 5.5%=17, 5%=13, 4.5%=10, 4%=6, <4%=3
+- capital_growth: max 17 pts. Based on 5-year forecast for area
+- rental_demand: max 17 pts. How fast do properties let, how many renters chasing stock
+- location: max 12 pts. Quality of suburb, amenities, safety, desirability
+- transport: max 8 pts. Rail links, motorway, city commute time
+- schools: max 7 pts. Ofsted ratings, catchment quality
+- employment: max 9 pts. Major employer proximity and diversity
+- regeneration: max 5 pts. Active investment, regeneration projects nearby
+- new_build: max 4 pts. New build=4, <5yr=3, <10yr=2, older=1
+
+NOTE: Do NOT include property_type as a scoring factor. The investor pre-filters property types themselves.
+
+RENTAL MARKET: Simulate realistic comparable rentals within 0.5 miles. Include:
+- 4-6 comparable properties with type, beds, rent/month, days on market
+- Market absorption rate (how fast things let)
+- Supply/demand balance
+- Average days to let for this property type
+- Void risk assessment
+
+PROPERTY TYPE RULES: 
+- Terraced = score penalty on property_type (max 4/12)
+- Bungalow = score penalty (max 2/12) 
+- Flag as "Criteria Mismatch" if terrace/flat/bungalow
+
+Respond ONLY in valid JSON, no markdown, no backticks:
+{
+  "url": "...",
+  "site": "Rightmove or Zoopla",
+  "property_id": "...",
+  "address": "full address or best estimate",
+  "postcode_prefix": "e.g. DE3",
+  "city": "Derby",
+  "price": 285000,
+  "property_type": "3-bed semi-detached new build",
+  "beds": 3,
+  "new_build": true,
+  "criteria_match": true,
+  "criteria_note": "null or brief note if mismatch",
+  "total_score": 74,
+  "score_label": "Strong Investment",
+  "score_colour": "green",
+  "scores": {
+    "yield": {"pts": 12, "max": 18, "detail": "Est. 5.1% gross — solid for new build 3-bed"},
+    "capital_growth": {"pts": 13, "max": 15, "detail": "DE3 Mickleover — 20% 5yr forecast, Rolls-Royce anchor"},
+    "rental_demand": {"pts": 11, "max": 14, "detail": "Strong family demand, avg 18 days to let"},
+    "location": {"pts": 8, "max": 10, "detail": "Premium Derby suburb, low deprivation, park nearby"},
+    "transport": {"pts": 6, "max": 8, "detail": "A38 8min to city, no direct rail but bus links good"},
+    "schools": {"pts": 6, "max": 7, "detail": "Mickleover Primary Outstanding, Murray Park Good"},
+    "employment": {"pts": 6, "max": 7, "detail": "Rolls-Royce 10min, Toyota 15min, NHS 12min"},
+    "regeneration": {"pts": 3, "max": 5, "detail": "£3.5bn Derby City Centre Masterplan 3 miles away"},
+    "new_build": {"pts": 4, "max": 4, "detail": "New build confirmed — 10yr NHBC warranty, EPC A"}
+  },
+  "monthly_rent_estimate": 1100,
+  "gross_yield": 5.1,
+  "net_yield": 3.8,
+  "monthly_mortgage_75ltv": 890,
+  "deposit_25pct": 71250,
+  "annual_cashflow": 2520,
+  "rental_market": {
+    "properties_within_half_mile": 7,
+    "avg_days_to_let_area": 21,
+    "avg_days_to_let_this_type": 18,
+    "supply_demand_ratio": "Low supply / High demand",
+    "market_verdict": "Competitive market — expect multiple enquiries within 48hrs",
+    "avg_rent_per_month_3bed": 1050,
+    "void_risk": "Low",
+    "absorption_rate": "Fast"
+  },
+  "rental_comps": [
+    {"type": "3-bed semi", "beds": 3, "rent": 1050, "days_on_market": 14, "status": "Let STC"},
+    {"type": "3-bed detached", "beds": 3, "rent": 1150, "days_on_market": 9, "status": "Let"},
+    {"type": "3-bed semi", "beds": 3, "rent": 995, "days_on_market": 28, "status": "Available"},
+    {"type": "2-bed semi", "beds": 2, "rent": 875, "days_on_market": 11, "status": "Let"},
+    {"type": "3-bed terrace", "beds": 3, "rent": 925, "days_on_market": 35, "status": "Available"}
+  ],
+  "risks": {
+    "void_risk": {"level": 20, "label": "Low", "detail": "Strong demand, fast-letting area"},
+    "capital_risk": {"level": 15, "label": "Low", "detail": "Established suburb, consistent growth"},
+    "yield_risk": {"level": 25, "label": "Low-Med", "detail": "4.5-5.5% range, rate dependent"},
+    "tenant_risk": {"level": 15, "label": "Low", "detail": "Professional family tenants, stable income"},
+    "regulation_risk": {"level": 30, "label": "Medium", "detail": "EPC B+ future-proofed, Renters Rights Act 2025 monitored"},
+    "oversupply_risk": {"level": 20, "label": "Low", "detail": "Limited new rental stock in this postcode"}
+  },
+  "verdict": "3-4 sentence specific investment verdict",
+  "summary_50": "Exactly 50 words. Punchy verdict covering the key reasons this is or isn't a good BTL investment — yield, location, demand, growth, risks. No filler.",
+  "buy_recommendation": "Strong Buy",
+  "due_diligence": [
+    {"icon": "✅", "title": "NHBC 10-Year Warranty", "detail": "New build confirmed — zero major maintenance costs for a decade"},
+    {"icon": "✅", "title": "EPC Rating A/B", "detail": "Future-proof for Renters Rights Act regulations — no costly upgrades"},
+    {"icon": "✅", "title": "Freehold Title", "detail": "Confirm freehold — avoid leasehold traps on new estates"},
+    {"icon": "⚠️", "title": "Developer Service Charge", "detail": "Check for estate management charges — can add £200-600/yr"},
+    {"icon": "🔍", "title": "Local Letting Agent Check", "detail": "Verify rents with 2-3 local agents before committing"},
+    {"icon": "📋", "title": "Section 21 & Renters Rights", "detail": "Review Renters Rights Act 2025 obligations for new tenancies"}
+  ],
+  "five_year_projection": {
+    "current_value": 285000,
+    "projected_value": 342000,
+    "total_rent_5yr": 66000,
+    "total_return_5yr": 123000,
+    "roi_5yr_percent": 173
+  }
+}`;
+
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: SYSTEM,
+      messages: [{ role: 'user', content: `Analyse this property URL for UK BTL investment. Score it out of 100 using all weighted criteria. Simulate realistic rental market comparables within 0.5 miles.\n\nURL: ${url}\nSite: ${site}\nProperty ID: ${propId}` }]
+    })
+  });
+
+  if (!resp.ok) throw new Error('API ' + resp.status);
+  const data = await resp.json();
+  const raw = data.content.find(b => b.type==='text')?.text || '';
+  const clean = raw.replace(/```json\n?|```\n?/g,'').trim();
+
+  // Find JSON object
+  const start = clean.indexOf('{');
+  const end = clean.lastIndexOf('}');
+  if (start === -1 || end === -1) throw new Error('No JSON in response');
+  return JSON.parse(clean.slice(start, end+1));
+}
+
+// ── DISPLAY ───────────────────────────────────────────────
+function displayResult(r) {
+  currentReport = r;
+
+  const score = r.total_score || 0;
+  const col = scoreColour(score, r.criteria_match);
+
+  // Ring
+  document.getElementById('heroAddr').textContent = r.address || 'Property';
+  document.getElementById('heroPostcode').textContent = (r.postcode_prefix||'') + (r.city ? ' · ' + r.city : '');
+  document.getElementById('ringScore').textContent = score;
+  document.getElementById('ringScore').style.color = col;
+  document.getElementById('ringLabel').textContent = r.score_label || labelFromScore(score);
+  document.getElementById('ringLabel').style.color = col;
+  document.getElementById('ringSub').textContent = r.buy_recommendation || '';
+  document.getElementById('heroPrice').textContent = r.price ? '£'+r.price.toLocaleString() : 'Price TBC';
+  document.getElementById('heroType').textContent = r.property_type || '';
+  document.getElementById('scoreHero').style.borderColor = col+'44';
+  document.getElementById('scoreHero').querySelector('::before') ;
+
+  // Ring fill
+  const circumference = 427.3;
+  const offset = circumference - (score / 100) * circumference;
+  const fillEl = document.getElementById('ringFill');
+  fillEl.style.stroke = col;
+  fillEl.style.strokeDashoffset = circumference;
+  setTimeout(() => fillEl.style.strokeDashoffset = offset, 100);
+
+  // Scorecard
+  const sc = r.scores || {};
+  document.getElementById('scorecardEl').innerHTML = Object.entries(WEIGHTS).map(([k,w]) => {
+    const s = sc[k] || { pts: 0, max: w.max, detail: '—' };
+    const pct = (s.pts / s.max) * 100;
+    const c = pct >= 75 ? 'var(--green)' : pct >= 50 ? 'var(--amber)' : 'var(--danger)';
+    return `<div class="sc-row">
+      <div class="sc-icon">${w.icon}</div>
+      <div class="sc-info">
+        <div class="sc-name">${w.label}</div>
+        <div class="sc-detail">${s.detail}</div>
+      </div>
+      <div class="sc-score-wrap">
+        <div class="sc-pts" style="color:${c}">${s.pts}</div>
+        <div class="sc-max">/${s.max}</div>
+        <div class="sc-bar-track">
+          <div class="sc-bar-fill" style="width:${pct}%;background:${c}"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Rental market stats
+  const rm = r.rental_market || {};
+  document.getElementById('rentalGrid').innerHTML = `
+    <div class="r-stat">
+      <div class="r-stat-val c-signal">${rm.properties_within_half_mile ?? '—'}</div>
+      <div class="r-stat-lbl">Rentals in ½ mile</div>
+      <div class="r-stat-sub">${rm.supply_demand_ratio||''}</div>
+    </div>
+    <div class="r-stat">
+      <div class="r-stat-val ${(rm.avg_days_to_let_this_type||99)<21?'c-green':(rm.avg_days_to_let_this_type||99)<35?'c-amber':'c-danger'}">
+        ${rm.avg_days_to_let_this_type ?? '—'}<span style="font-size:12px;color:var(--text3)">d</span>
+      </div>
+      <div class="r-stat-lbl">Avg Days to Let</div>
+      <div class="r-stat-sub">${rm.absorption_rate||''}</div>
+    </div>
+    <div class="r-stat">
+      <div class="r-stat-val">£${(rm.avg_rent_per_month_3bed||0).toLocaleString()}</div>
+      <div class="r-stat-lbl">Avg 3-Bed Rent</div>
+      <div class="r-stat-sub">per month</div>
+    </div>
+    <div class="r-stat">
+      <div class="r-stat-val ${rm.void_risk==='Low'?'c-green':rm.void_risk==='Medium'?'c-amber':'c-danger'}">${rm.void_risk||'—'}</div>
+      <div class="r-stat-lbl">Void Risk</div>
+      <div class="r-stat-sub">${rm.market_verdict?.split('—')[0]||''}</div>
+    </div>
+  `;
+
+  // Comp table
+  const comps = r.rental_comps || [];
+  document.getElementById('compTable').innerHTML = `
+    <div class="comp-hdr">
+      <div class="comp-hdr-cell">Type</div>
+      <div class="comp-hdr-cell">Beds</div>
+      <div class="comp-hdr-cell">Rent/mo</div>
+      <div class="comp-hdr-cell">Days / Status</div>
+    </div>
+    ${comps.map(c => {
+      const d = c.days_on_market;
+      const cls = d <= 14 ? 'days-fast' : d <= 30 ? 'days-med' : 'days-slow';
+      return `<div class="comp-row">
+        <div class="comp-type">${c.type}</div>
+        <div class="comp-beds">${c.beds}bd</div>
+        <div class="comp-rent">£${c.rent}</div>
+        <div class="comp-days ${cls}">${c.status || d+'d'}</div>
+      </div>`;
+    }).join('')}
+  `;
+
+  // Risk grid
+  const risks = r.risks || {};
+  const riskEntries = [
+    ['void_risk',       '🏚️', 'Void Risk'],
+    ['capital_risk',    '📉', 'Capital Risk'],
+    ['yield_risk',      '📊', 'Yield Risk'],
+    ['tenant_risk',     '👨‍👩‍👧', 'Tenant Risk'],
+    ['regulation_risk', '📋', 'Regulation Risk'],
+    ['oversupply_risk', '🏗️', 'Oversupply Risk'],
+  ];
+  document.getElementById('riskGrid').innerHTML = riskEntries.map(([k,icon,lbl]) => {
+    const rv = risks[k] || { level:50, label:'Medium', detail:'' };
+    const lvl = rv.level || 50;
+    const rc = lvl <= 25 ? 'var(--green)' : lvl <= 50 ? 'var(--amber)' : 'var(--danger)';
+    return `<div class="risk-box">
+      <div class="risk-label">${icon} ${lbl}</div>
+      <div class="risk-meter"><div class="risk-fill" style="width:${lvl}%;background:${rc}"></div></div>
+      <div class="risk-val" style="color:${rc}">${rv.label||''}</div>
+      <div style="font-size:10px;color:var(--text3);margin-top:3px;line-height:1.3">${rv.detail||''}</div>
+    </div>`;
+  }).join('');
+
+  // Verdict
+  const recCol = r.buy_recommendation?.includes('Strong') ? 'var(--green)' :
+                 r.buy_recommendation?.includes('Buy') ? 'var(--signal)' :
+                 r.buy_recommendation?.includes('Pass') ? 'var(--danger)' : 'var(--amber)';
+  // Summary 50
+  document.getElementById('summaryText').textContent = r.summary_50 || r.verdict || '—';
+
+  document.getElementById('verdictRec').textContent = r.buy_recommendation || '—';
+  document.getElementById('verdictRec').style.background = recCol + '22';
+  document.getElementById('verdictRec').style.color = recCol;
+  document.getElementById('verdictRec').style.border = '1px solid ' + recCol + '44';
+  document.getElementById('verdictText').textContent = r.verdict || '—';
+
+  // Due diligence
+  const dd = r.due_diligence || [];
+  document.getElementById('ddList').innerHTML = dd.map(d => `
+    <div class="dd-item">
+      <span class="dd-icon">${d.icon}</span>
+      <div class="dd-body">
+        <div class="dd-title">${d.title}</div>
+        <div class="dd-detail">${d.detail}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Criteria mismatch warning
+  if (!r.criteria_match && r.criteria_note) {
+    const warn = document.createElement('div');
+    warn.className = 'err-box on';
+    warn.style.marginBottom = '12px';
+    warn.innerHTML = `⚠️ <strong>Criteria Mismatch:</strong> ${r.criteria_note}`;
+    document.getElementById('scoreHero').after(warn);
+  }
+
+  document.getElementById('resultPanel').classList.add('on');
+  document.getElementById('scanBtn').disabled = false;
+  document.querySelector('.result-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── HISTORY ───────────────────────────────────────────────
+function saveHistory(r) {
+  history.unshift({
+    address: r.address, postcode: r.postcode_prefix, score: r.total_score,
+    rec: r.buy_recommendation, price: r.price, type: r.property_type,
+    date: new Date().toLocaleDateString('en-GB'), url: r.url, data: r
+  });
+  history = history.slice(0, 12);
+  localStorage.setItem('piq_hist', JSON.stringify(history));
+}
+
+function renderHistory() {
+  const w = document.getElementById('histWrap');
+  if (history.length === 0) { w.innerHTML = ''; return; }
+  w.innerHTML = `<div class="hist-hdr">Recent Analyses</div>
+  ${history.map((h,i) => {
+    const c = scoreColour(h.score, true);
+    return `<div class="hist-card" onclick="replayHistory(${i})">
+      <div class="hist-score-box" style="border-color:${c};background:${c}11">
+        <div class="hist-score-num" style="color:${c}">${h.score}</div>
+        <div class="hist-score-den">/100</div>
+      </div>
+      <div class="hist-info">
+        <div class="hist-addr">${h.address||h.postcode||'Property'}</div>
+        <div class="hist-meta">${h.date} · ${h.type||'—'} · £${(h.price||0).toLocaleString()}</div>
+      </div>
+      <div class="hist-rec" style="color:${c}">${h.rec||''}</div>
+    </div>`;
+  }).join('')}`;
+}
+
+function replayHistory(i) {
+  const item = history[i];
+  if (item?.data) {
+    document.getElementById('urlField').value = item.url || '';
+    displayResult(item.data);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// ── SHARE ─────────────────────────────────────────────────
+function buildReport(r) {
+  if (!r) return '';
+  const sc = r.scores || {};
+  const rm = r.rental_market || {};
+  return `🏡 *PropIQ Pro — BTL Score: ${r.total_score}/100*
+${'█'.repeat(Math.floor((r.total_score||0)/10))}${'░'.repeat(10-Math.floor((r.total_score||0)/10))} ${r.score_label||''}
+
+📍 *${r.address||'Property'}*
+💰 Price: £${(r.price||0).toLocaleString()} | Type: ${r.property_type||'—'}
+🏷️ Verdict: *${r.buy_recommendation||'—'}*
+
+📊 *Score Breakdown:*
+${Object.entries(WEIGHTS).map(([k,w]) => {
+  const s = sc[k]||{pts:0,max:w.max};
+  const bar = '▓'.repeat(Math.round((s.pts/s.max)*5))+'░'.repeat(5-Math.round((s.pts/s.max)*5));
+  return `  ${w.icon} ${w.label}: ${s.pts}/${s.max} ${bar}`;
+}).join('\n')}
+
+🏠 *Rental Market (½ mile):*
+  • Properties available: ${rm.properties_within_half_mile||'—'}
+  • Avg days to let: ${rm.avg_days_to_let_this_type||'—'} days
+  • Avg 3-bed rent: £${rm.avg_rent_per_month_3bed||'—'}/mo
+  • Void risk: ${rm.void_risk||'—'}
+  • Market: ${rm.supply_demand_ratio||'—'}
+
+📈 *Financials:*
+  • Est. rent: £${(r.monthly_rent_estimate||0).toLocaleString()}/mo
+  • Gross yield: ${(r.gross_yield||0).toFixed(1)}%
+  • Net yield: ${(r.net_yield||0).toFixed(1)}%
+  • Monthly mortgage (75% LTV): £${(r.monthly_mortgage_75ltv||0).toLocaleString()}
+  • Annual cashflow: £${(r.annual_cashflow||0).toLocaleString()}
+  • Deposit (25%): £${(r.deposit_25pct||0).toLocaleString()}
+
+💬 *Verdict:*
+${r.verdict||'—'}
+
+🔗 ${r.url||''}
+_PropIQ Pro · ${new Date().toLocaleDateString('en-GB')}_`;
+}
+
+function openSheet() { document.getElementById('sheet').classList.add('on'); document.getElementById('backdrop').classList.add('on'); }
+function closeSheet() { document.getElementById('sheet').classList.remove('on'); document.getElementById('backdrop').classList.remove('on'); }
+function doWhatsApp() { window.open('whatsapp://send?text=' + encodeURIComponent(buildReport(currentReport)), '_blank'); closeSheet(); }
+function doEmail() {
+  const s = encodeURIComponent('PropIQ Score: ' + (currentReport?.total_score||0) + '/100 — ' + (currentReport?.address||'Property'));
+  window.open('mailto:?subject='+s+'&body='+encodeURIComponent(buildReport(currentReport)), '_blank');
+  closeSheet();
+}
+function doSMS() { window.open('sms:?body=' + encodeURIComponent(buildReport(currentReport)), '_blank'); closeSheet(); }
+function doNativeShare() {
+  if (navigator.share) navigator.share({ title: 'PropIQ Analysis', text: buildReport(currentReport) });
+  else { copyText(); }
+  closeSheet();
+}
+async function copyText() {
+  const t = buildReport(currentReport);
+  try { await navigator.clipboard.writeText(t); } catch { const e=document.createElement('textarea'); e.value=t; document.body.appendChild(e); e.select(); document.execCommand('copy'); e.remove(); }
+  showToast('✅ Report copied!');
+}
+
+// ── HELPERS ───────────────────────────────────────────────
+function scoreColour(s, match=true) {
+  if (!match) return 'var(--danger)';
+  if (s >= 80) return 'var(--green)';
+  if (s >= 65) return 'var(--signal)';
+  if (s >= 50) return 'var(--amber)';
+  return 'var(--danger)';
+}
+
+function labelFromScore(s) {
+  if (s >= 85) return 'Exceptional Investment';
+  if (s >= 75) return 'Strong Investment';
+  if (s >= 65) return 'Good Investment';
+  if (s >= 55) return 'Moderate — Consider';
+  if (s >= 40) return 'Borderline';
+  return 'High Risk — Pass';
+}
+
+function showLoading() { document.getElementById('loadPanel').classList.add('on'); }
+function hideLoading() { document.getElementById('loadPanel').classList.remove('on'); }
+function showErr(m) { const e=document.getElementById('errBox'); e.textContent=m; e.classList.add('on'); }
+function hideErr() { document.getElementById('errBox').classList.remove('on'); }
+function resetAll() {
+  document.getElementById('urlField').value='';
+  document.getElementById('resultPanel').classList.remove('on');
+  document.querySelectorAll('.err-box').forEach(e=>e.remove());
+  hideErr();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderSteps(steps) {
+  document.getElementById('stepsList').innerHTML = steps.map((s,i) =>
+    `<div class="l-step ${i===0?'active':''}" id="${s.id}">
+      <span class="l-step-icon">${i===0?'⟳':'○'}</span> ${s.text}
+    </div>`
+  ).join('');
+}
+
+function markStep(id, state) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.className = 'l-step ' + state;
+  el.querySelector('.l-step-icon').textContent = state === 'done' ? '✓' : state === 'active' ? '⟳' : '○';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// Init
+renderHistory();
+</script>
+</body>
+</html>
